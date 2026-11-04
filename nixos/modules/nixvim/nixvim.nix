@@ -1,6 +1,10 @@
 {pkgs, config, ...}: 
 
 {
+imports = [
+    ./keybinds.nix
+];
+
 programs.nixvim = {
     enable = true;
     opts = {
@@ -12,6 +16,7 @@ programs.nixvim = {
 	spell = true;
 	spelllang = ["en_gb"];
     };
+
     plugins = {
 	vimtex = {
 	    enable = true;
@@ -30,6 +35,7 @@ programs.nixvim = {
 		];
 	    };
 	};
+
 	treesitter = {
 	    enable = true;
 	    highlight.enable = true;
@@ -38,20 +44,25 @@ programs.nixvim = {
 		nix
 	    ];
 	};
+
 	lsp = {
 	    enable = true;
 	    servers.nixd.enable = true;
 	};
+
 	lexima = {
 	    enable = true;
 	    settings = {
 		enable_basic_rules = 1;
 	    };
 	};
+
 	airline = {
 	    enable = true;
 	};
+	
     };
+
     extraConfigVim = ''
 	call lexima#add_rule({
 	\ 'char': '{',
@@ -61,33 +72,18 @@ programs.nixvim = {
     '';
     keymaps = [
 	{
-	    mode = "n";
-	    key = "j";
-	    action = "gj";
-	    options = {
-		desc = "Move down by visual line";
-		silent = true;
-	    };
+	    mode = "i";
+	    key = ";itmz";
+	    action = ''\begin{itemize}<CR>\item<CR><BS><BS>\end{itemize}<up><SPACE>'';
 	}
-	{
-	    mode = "n";
-	    key = "k";
-	    action = "gk";
-	    options = {
-		desc = "Move up by visual line";
-		silent = true;
-	    };
-	}
-	{
-	    mode = "n";
-	    key = "k";
-	    action = "gk";
-	    options = {
-		desc = "Move up by visual line";
-		silent = true;
-	    };
-	}
+    ];
 
+    autoCmd = [
+	{
+	    event = "FileType";
+	    pattern = [ "tex" ];
+	    command = "setlocal textwidth=69";
+	}
     ];
 };
 }

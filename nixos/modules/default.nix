@@ -4,9 +4,8 @@
   imports = [
     ./hyprland.nix
     ./kitty.nix
-    ./nixvim.nix
+    ./nixvim/nixvim.nix
     ./noctalia.nix
-#    ./qutebrowser.nix
     ./rmpc.nix
     ./zsh.nix
   ];

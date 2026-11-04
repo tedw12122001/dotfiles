@@ -8,7 +8,7 @@ programs.zsh = {
 	de        = "trans de:";
 	nixrb     = "sudo nixos-rebuild switch --flake ~/dotfiles/nixos";
 	wn        = "tmux new-session -d -s whitenoise 'whitenoise --volume 10'";
-	refreshusb = "find Documents/TeX/Lessons -iname '*.pdf' -exec cp -n {} /run/media/ted/0067-EDB6/ \\;";
+	refreshusb = "find Documents/Lessons -iname '*.pdf' -exec cp -n {} /run/media/ted/0067-EDB6/ \\;";
 	plat = "nvim ~/Documents/TeX/Platitudes/Platitudes.tex";
     };
     siteFunctions = {
