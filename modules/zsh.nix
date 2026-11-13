@@ -21,6 +21,9 @@ programs.zsh = {
 	    nvim ./"$1"/"$1".tex
 	'';
     };
-
+    sessionVariables = {
+	EDITOR = "nvim";
+	MANPAGER = "nvim -c 'runtime ftplugin/man.lua' +Man!";
+    };
 };
 }

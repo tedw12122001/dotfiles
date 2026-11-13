@@ -6,9 +6,10 @@
 	bitwarden-desktop
 	brave-origin
 	cosmic-ext-calculator
-	discord
 	fzf
 	git
+	github-cli
+	goofcord
 	gotop
 	gparted
 	guitarix
@@ -19,9 +20,10 @@
 	localsend
 	mpd   # Music daemon for rmpc.
 	mpv
-	noctalia
 	nautilus
 	neural-amp-modeler-lv2
+	noctalia
+	nps   # Package search
 	pavucontrol   # Audio device control
 	qbittorrent
 	ranger

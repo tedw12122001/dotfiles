@@ -49,6 +49,7 @@ wayland.windowManager.hyprland = {
 	    };
 	    input = {
 	      kb_layout          = "us";
+	      kb_variant         = "intl";
 	      kb_options = "caps:swapescape";
 	      follow_mouse       = 0;
 	      sensitivity        = 0;

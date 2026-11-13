@@ -6,27 +6,28 @@
 	targets.kmscon.enable = false;
 	
     ### Christmas Theme ###
+	image = ./wallpapers/Christmas.png;
 	base16Scheme = {        
-	    base00 = "#211714";
-	    base01 = "#30201b";
-	    base02 = "#503329";
-	    base03 = "#795344";
-	    base04 = "#aa8972";
-	    base05 = "#e8d8c3";
-	    base06 = "#f5ebdd";
-	    base07 = "#fff9ef";
-	    base08 = "#c62828";
-	    base09 = "#e45b36";
-	    base0A = "#d6a747";
-	    base0B = "#267442";
-	    base0C = "#6fa77a";
-	    base0D = "#a8c9a0";
-	    base0E = "#963c38";
-	    base0F = "#80533b";
+	    base00 = "102a3a";
+	    base01 = "17384c";
+	    base02 = "244b60";
+	    base03 = "527487";
+	    base04 = "8fafbe";
+	    base05 = "d5e4e8";
+	    base06 = "eaf1ee";
+	    base07 = "f8efd5";	    
+	    base08 = "d65a50";
+	    base09 = "d98245";
+	    base0A = "f5c96a";
+	    base0B = "57966b";
+	    base0C = "75bda5";
+	    base0D = "70afc9";
+	    base0E = "ab687d";
+	    base0F = "a66b43";
 	};
 
     ### Eldritch Theme ###            
-	image = ./Wallpaper4.jpg;
+	#image = ./wallpapers/Wallpaper4.jpg;
 	    #base16Scheme = {        
 	    #        base00 = "#212337";
 	    #        base01 = "#323449";

@@ -5,7 +5,10 @@
     services.gvfs.enable = true;     
     services.udisks2.enable = true;   # Allow usb stick
 
-    services.xserver.xkb.layout  = "gb";
+    services.xserver.xkb = {
+	layout  = "us";
+	variant = "intl";
+    };
     console.keyMap = "uk";
 
     hardware.bluetooth = {
