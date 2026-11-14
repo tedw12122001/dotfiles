@@ -40,6 +40,7 @@
 	yt-dlp
 	zathura   # pdf viewer 
 	zotero
+	zsh-autosuggestions
     ];
 
     programs.hyprland = {

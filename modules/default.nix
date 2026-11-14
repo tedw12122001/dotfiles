@@ -3,10 +3,10 @@
 {
   imports = [
     ./hyprland.nix
-    ./kitty.nix
+	#./kitty.nix
     ./nixvim/nixvim.nix
-    ./noctalia.nix
+	#./noctalia.nix
     ./rmpc.nix
-    ./zsh.nix
+    #./zsh.nix
   ];
 }
