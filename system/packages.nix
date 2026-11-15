@@ -23,7 +23,6 @@
 	nautilus
 	neural-amp-modeler-lv2
 	noctalia
-	nps   # Package search
 	pavucontrol   # Audio device control
 	qbittorrent
 	ranger
@@ -53,7 +52,7 @@
 
     nixpkgs.config.allowUnfree = true;
 
-services.flatpak.enable = true;
-# The following is then required: "flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo && flatpak update"
+    services.flatpak.enable = true;
+    # The following is then required: "flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo && flatpak update"
 
 }

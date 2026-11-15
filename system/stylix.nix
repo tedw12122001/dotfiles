@@ -6,7 +6,6 @@
 	targets.kmscon.enable = false;
 	
     ### Christmas Theme ###
-	image = ./wallpapers/Christmas.png;
 	base16Scheme = {        
 	    base00 = "102a3a";
 	    base01 = "17384c";

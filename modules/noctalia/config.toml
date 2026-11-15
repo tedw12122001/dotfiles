@@ -1,6 +1,13 @@
 [lockscreen]
 enabled = false
 
+[wallpaper]
+enabled = true
+directory = "/home/ted/dotfiles/wallpapers"
+
+[wallpaper.default]
+path = "/home/ted/dotfiles/wallpapers/Christmas.png"
+
 [theme]
 mode = "dark"
 source = "builtin"
@@ -22,9 +29,10 @@ compositor_blur = false
 scale = 1.1
 
 [widget.workspaces]
-focused_color = "#ffffff"
-occupied_color = "#ffffff"
 show_labels = false
+empty_color = "on_surface"
+focused_color = "on_surface"
+occupied_color = "on_surface"
 
 [widget.clock]
 format = "%H:%M - %d/%m/%y "

@@ -21,6 +21,7 @@ in
 
     imports = [
       ./modules
+      ./modules/kitty/kitty.stylix.nix
     ];
 
     programs.home-manager.enable = true;
@@ -35,5 +36,10 @@ in
 	    source = link "${modules}/noctalia";
 	    recursive = true;
 	};
+	"hypr/hyprland.lua" = {
+	    source = link "${modules}/hypr/hyprland.lua";
+	    recursive = true;
+	};
+	"ranger/rifle.conf".source = link "${modules}/rifle.conf";
     };
 }

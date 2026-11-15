@@ -7,6 +7,6 @@
 	./inputs.nix
 	./packages.nix
 	./power.nix
-	./stylix.nix
+    	./stylix.nix
     ];	
 }
