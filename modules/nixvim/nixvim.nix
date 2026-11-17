@@ -7,6 +7,12 @@ imports = [
 
     programs.nixvim = {
 	enable = true;
+	colorschemes = {
+	    gruvbox = {
+		enable = true;
+		package = pkgs.vimPlugins.gruvbox-nvim;
+	    };
+	};
 	opts = {
 	    number = true;
 	    relativenumber = true;
@@ -37,7 +43,7 @@ imports = [
 
 	    treesitter = {
 		enable = true;
-		highlight.enable = true;
+		#highlight.enable = true;
 		indent.enable = true;
 		grammarPackages = with config.programs.nixvim.plugins.treesitter.package.builtGrammars; [
 		    nix

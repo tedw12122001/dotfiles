@@ -10,6 +10,11 @@
 	variant = "intl";
     };
     console.keyMap = "uk";
+    
+    environment.variables = {
+	XCURSOR_THEME = "Bibata-Modern-ICE";
+	XCURSOR_SIZE = "24";
+    };
 
     hardware.bluetooth = {
 	enable      = true;

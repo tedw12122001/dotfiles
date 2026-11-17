@@ -102,6 +102,9 @@ hl.config({
             natural_scroll = true,
         },
     },
+    cursor = {
+	inactive_timeout = 2,
+    },
 })
 
 

@@ -1,11 +1,18 @@
 { pkgs, ... }:
 
 {
+    imports = [
+	../modules/nixvim/nixvim.nix
+	../modules/nixvim/keymaps.nix
+    ];
+
     environment.systemPackages = with pkgs; [
 	audacious   # MP3 Player
+	bibata-cursors
 	bitwarden-desktop
 	brave-origin
 	cosmic-ext-calculator
+	flavours
 	fzf
 	git
 	github-cli
@@ -29,7 +36,9 @@
 	reaper
 	rmpc
 	spotify
+	stow
 	stremio-linux-shell
+	surf
 	texliveFull
 	tmux
 	translate-shell   # cli translation

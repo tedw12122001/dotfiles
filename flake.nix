@@ -1,62 +1,42 @@
 {
-  description = "A flake";
+    description = "A flake";
 
-  inputs = {
-      nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    inputs = {
+	nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
+	whitenoise = {
+	    url = "github:clearcmos/whitenoise-cli";
+	    inputs.nixpkgs.follows = "nixpkgs";
+	};
+
+	nixvim.url = "github:nix-community/nixvim";
     };
 
-    stylix = {
-      url = "github:nix-community/stylix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    outputs = {
+	self,
+	nixpkgs,
+	whitenoise,
+	nixvim,
+	glide,
+	...
+    } @ inputs:
 
-    whitenoise = {
-      url = "github:clearcmos/whitenoise-cli";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nixvim.url = "github:nix-community/nixvim";
- };
-
-  outputs = {
-    self,
-    nixpkgs,
-    home-manager,
-    stylix,
-    whitenoise,
-    nixvim,
-    ...
-  }:
     let
-      system = "x86_64-linux";
-      lib = nixpkgs.lib;
+	system = "x86_64-linux";
+        lib = nixpkgs.lib;
     in {
-      nixosConfigurations.nixos = lib.nixosSystem {
-        inherit system;
-
-        modules = [
-          ./configuration.nix
-          home-manager.nixosModules.home-manager
-          stylix.nixosModules.stylix
-          {
-            nixpkgs.overlays = [
-              whitenoise.overlays.default
-            ];
-
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.users.ted = {
-              imports = [
-                ./home.nix
-		nixvim.homeModules.nixvim
-              ];
-            };
-          }
-        ];
-      };
+	nixosConfigurations.nixos = lib.nixosSystem {
+	    inherit system;
+	    specialArgs = { inherit inputs; }; 
+	    modules = [
+		./configuration.nix
+	        nixvim.nixosModules.nixvim            
+		{
+		    nixpkgs.overlays = [
+			whitenoise.overlays.default
+		    ];
+		}
+	    ];
+	};
     };
 }

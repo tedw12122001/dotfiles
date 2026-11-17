@@ -53,3 +53,6 @@ show_label = false
 [osd.kinds]
 media = false
 volume = false
+
+[audio]
+enable_notification_sounds = false
