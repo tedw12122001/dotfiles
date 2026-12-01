@@ -1,22 +1,22 @@
 { pkgs, ... }:
 
 {
-    imports = [
-	../modules/nixvim/nixvim.nix
-	../modules/nixvim/keymaps.nix
-    ];
+    #imports = [
+    #    ../modules/nixvim/nixvim.nix
+    #];
+
 
     environment.systemPackages = with pkgs; [
+	aerion
 	audacious   # MP3 Player
 	bibata-cursors
 	bitwarden-desktop
-	brave-origin
 	cosmic-ext-calculator
+	firefox
 	flavours
 	fzf
 	git
 	github-cli
-	goofcord
 	gotop
 	gparted
 	guitarix
@@ -29,6 +29,7 @@
 	mpv
 	nautilus
 	neural-amp-modeler-lv2
+	nixd
 	noctalia
 	pavucontrol   # Audio device control
 	qbittorrent
@@ -40,24 +41,38 @@
 	stremio-linux-shell
 	surf
 	texliveFull
+  tinymist   # Typst LSP
 	tmux
 	translate-shell   # cli translation
+	typst
+	vesktop
 	vlc
 	wget
 	whitenoise
 	yt-dlp
-	zathura   # pdf viewer 
+	zathura   # pdf viewer
+	zed-editor
 	zotero
-	zsh-autosuggestions
     ];
+
+  programs.nix-ld.enable = true;
 
     programs.hyprland = {
 	enable          = true;
 	xwayland.enable = true;
     };
 
-    programs.zsh.enable = true;
     users.defaultUserShell = pkgs.zsh;
+    programs.zsh = {
+	enable = true;
+	ohMyZsh = {
+	    enable = true;
+	    plugins = [
+		"zsh-autosuggestions"
+		"zsh-syntax-highlighting"
+	    ];
+	};
+    };
 
     nixpkgs.config.allowUnfree = true;
 

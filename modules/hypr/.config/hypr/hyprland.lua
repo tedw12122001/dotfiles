@@ -1,10 +1,12 @@
 -- =========================================
 -- Variables
 -- =========================================
+local colours = require("colours")
+hl.config(colours)
 
 local terminal    = "kitty"
 local fileManager = "kitty -e env VISUAL=nvim ranger"
-local browser     = "brave-origin"
+local browser     = "firefox"
 
 local mainMod   = "SUPER"
 local secondMod = "SHIFT + SUPER"
@@ -51,10 +53,10 @@ hl.config({
         allow_tearing    = false,
         layout           = "scrolling",
 
-        col = {
-            active_border   = "#ebdbb2",
-            inactive_border = "#282828"
-        },
+	--col = {
+        --    active_border   = "#ebdbb2",
+        --    inactive_border = "#282828"
+        --},
     },
 
     dwindle = {

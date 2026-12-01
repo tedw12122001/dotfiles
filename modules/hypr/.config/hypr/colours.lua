@@ -1,0 +1,1 @@
+/nix/store/y4w2fc8r7ajwsz38qb1inhg990gs11j9-home-manager-files/.config/hypr/colours.lua
