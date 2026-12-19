@@ -29,9 +29,9 @@
 		    complete_enabled = 1;
 		    quickfix_open_on_warning = 0;
 		    quickfix_ignore_filters = [
-		    "Underfull"
-		    "Overfull"
-		    "You have requested"
+			"Underfull"
+			"Overfull"
+			"You have requested"
 		    ];
 		};
 	    };
@@ -51,7 +51,7 @@
 		enable = true;
 		autoLoad = true;
 	    };
-		
+
 	    lexima = {
 		enable = true;
 		settings = {
@@ -62,7 +62,7 @@
 	    airline = {
 		enable = true;
 	    };
-	    
+
 	    telescope = {
 		enable = true;
 	    };

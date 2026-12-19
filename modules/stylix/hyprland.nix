@@ -7,7 +7,7 @@ xdg.configFile."hypr/colours.lua".text = ''
     return {
 	general = {
 	    col = {
-		active_border   = "#${c.base0D}",
+		active_border   = "#${c.base07}",
 		inactive_border = "#${c.base03}",
 	    },
 	},

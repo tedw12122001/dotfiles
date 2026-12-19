@@ -1,0 +1,6 @@
+wideslide () {
+    cp Slides.tex Slides_Wide.tex &&
+    sed -i 's/\\documentclass\[14pt\]{beamer}/\\documentclass[aspectratio=169,14pt]{beamer}/g' Slides_Wide.tex &&
+    latexmk -lualatex Slides_Wide.tex &&
+    latexmk -lualatex -c Slides_Wide.tex 
+}

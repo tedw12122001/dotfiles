@@ -1,19 +1,14 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
-    #imports = [
-    #    ../modules/nixvim/nixvim.nix
-    #];
-
-
     environment.systemPackages = with pkgs; [
-	aerion
 	audacious   # MP3 Player
+	bat
 	bibata-cursors
 	bitwarden-desktop
+	brave-origin
 	cosmic-ext-calculator
-	firefox
-	flavours
+	devenv
 	fzf
 	git
 	github-cli
@@ -21,6 +16,7 @@
 	gparted
 	guitarix
 	hyprpolkitagent
+	inkscape
 	kdePackages.gwenview   # Image viewer
 	kitty
 	libreoffice
@@ -29,7 +25,7 @@
 	mpv
 	nautilus
 	neural-amp-modeler-lv2
-	nixd
+	nixd   # Nix LSP
 	noctalia
 	pavucontrol   # Audio device control
 	qbittorrent
@@ -37,11 +33,9 @@
 	reaper
 	rmpc
 	spotify
-	stow
 	stremio-linux-shell
-	surf
 	texliveFull
-  tinymist   # Typst LSP
+	tinymist   # Typst LSP
 	tmux
 	translate-shell   # cli translation
 	typst
@@ -49,10 +43,12 @@
 	vlc
 	wget
 	whitenoise
-	yt-dlp
+	zapfast
 	zathura   # pdf viewer
-	zed-editor
 	zotero
+	
+	# From flake
+        (inputs.vieb-nix.packagesFunc pkgs).vieb
     ];
 
   programs.nix-ld.enable = true;
@@ -77,6 +73,7 @@
     nixpkgs.config.allowUnfree = true;
 
     services.flatpak.enable = true;
-    # The following is then required: "flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo && flatpak update"
+    services.flatpak.packages = [
+    ];
 
 }

@@ -6,7 +6,7 @@ hl.config(colours)
 
 local terminal    = "kitty"
 local fileManager = "kitty -e env VISUAL=nvim ranger"
-local browser     = "firefox"
+local browser     = "brave-origin"
 
 local mainMod   = "SUPER"
 local secondMod = "SHIFT + SUPER"
@@ -40,69 +40,64 @@ end)
 
 hl.config({
     general = {
-        gaps_in  = 5,
-        gaps_out = {
-            top    = 35,
-            right  = 35,
-            bottom = 35,
-            left   = 35,
-        },
+	gaps_in  = 5,
+	gaps_out = {
+	    top    = 35,
+	    right  = 35,
+	    bottom = 35,
+	    left   = 35,
+	},
 
-        border_size      = 2,
-        resize_on_border = true,
-        allow_tearing    = false,
-        layout           = "scrolling",
-
-	--col = {
-        --    active_border   = "#ebdbb2",
-        --    inactive_border = "#282828"
-        --},
+	border_size      = 2,
+	resize_on_border = true,
+	allow_tearing    = false,
+	layout           = "scrolling",
     },
 
     dwindle = {
-        force_split    = 2,
-        preserve_split = true,
+	force_split    = 2,
+	preserve_split = true,
     },
 
     decoration = {
-        rounding       = 5,
-        rounding_power = 2,
-        active_opacity = 1.0,
-        inactive_opacity = 1.0,
+	rounding       = 5,
+	rounding_power = 2,
+	active_opacity = 1.0,
+	inactive_opacity = 1.0,
 
-        shadow = {
-            enabled      = true,
-            range        = 4,
-            render_power = 3,
-            color        = 0xee1a1a1a,
-        },
+	shadow = {
+	    enabled      = true,
+	    range        = 4,
+	    render_power = 3,
+	    color        = 0xee1a1a1a,
+	},
 
-        blur = {
-            enabled  = false,
-            size     = 3,
-            passes   = 1,
-            vibrancy = 0.1696,
-        },
+	blur = {
+	    enabled  = false,
+	    size     = 3,
+	    passes   = 1,
+	    vibrancy = 0.1696,
+	},
     },
 
     animations = {
-        enabled = true,
+	enabled = true,
     },
 
     misc = {
-        force_default_wallpaper = 1,
-        disable_hyprland_logo   = false,
+	force_default_wallpaper = 1,
+	disable_hyprland_logo   = false,
     },
 
     input = {
-        kb_layout    = "us",
+	kb_layout    = "us",
 	kb_variant   = "intl",
-        follow_mouse = 0,
-        sensitivity  = 0,
+	follow_mouse = 0,
+	sensitivity  = 0,
 	kb_options = "caps:swapescape",
-        touchpad = {
-            natural_scroll = true,
-        },
+	touchpad = {
+	    natural_scroll = true,
+	},
     },
     cursor = {
 	inactive_timeout = 2,
@@ -117,40 +112,40 @@ hl.config({
 hl.curve("easeOutQuint", {
     type = "bezier",
     points = {
-        { 0.23, 1 },
-        { 0.32, 1 },
+	{ 0.23, 1 },
+	{ 0.32, 1 },
     },
 })
 
 hl.curve("easeInOutCubic", {
     type = "bezier",
     points = {
-        { 0.65, 0.05 },
-        { 0.36, 1 },
+	{ 0.65, 0.05 },
+	{ 0.36, 1 },
     },
 })
 
 hl.curve("linear", {
     type = "bezier",
     points = {
-        { 0, 0 },
-        { 1, 1 },
+	{ 0, 0 },
+	{ 1, 1 },
     },
 })
 
 hl.curve("almostLinear", {
     type = "bezier",
     points = {
-        { 0.5, 0.5 },
-        { 0.75, 1 },
+	{ 0.5, 0.5 },
+	{ 0.75, 1 },
     },
 })
 
 hl.curve("quick", {
     type = "bezier",
     points = {
-        { 0.15, 0 },
-        { 0.1, 1 },
+	{ 0.15, 0 },
+	{ 0.1, 1 },
     },
 })
 
@@ -261,12 +256,12 @@ for i = 1, 10 do
     local workspace = i
 
     hl.bind(mainMod .. " + " .. key,
-        hl.dsp.focus({ workspace = workspace })
-    )
+    hl.dsp.focus({ workspace = workspace })
+)
 
-    hl.bind(mainMod .. " + SHIFT + " .. key,
-        hl.dsp.window.move({ workspace = workspace })
-    )
+hl.bind(mainMod .. " + SHIFT + " .. key,
+hl.dsp.window.move({ workspace = workspace })
+)
 end
 
 
@@ -279,7 +274,7 @@ end
 hl.window_rule({
     name = "suppress-maximize-events",
     match = {
-        class = ".*",
+	class = ".*",
     },
     suppress_event = "maximize",
 })
@@ -290,12 +285,12 @@ hl.window_rule({
 hl.window_rule({
     name = "fix-xwayland-drags",
     match = {
-        class      = "^$",
-        title      = "^$",
-        xwayland   = true,
-        float      = true,
-        fullscreen = false,
-        pin        = false,
+	class      = "^$",
+	title      = "^$",
+	xwayland   = true,
+	float      = true,
+	fullscreen = false,
+	pin        = false,
     },
     no_focus = true,
 })
@@ -305,7 +300,7 @@ hl.window_rule({
 
 hl.window_rule({
     match = {
-        class = "^(mpv)$",
+	class = "^(mpv)$",
     },
     float = true,
 })

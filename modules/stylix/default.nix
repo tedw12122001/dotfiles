@@ -2,7 +2,7 @@
 
 {
     imports = [
-	./stylix.nix
+	./colours.nix
 	./hyprland.nix
 	./kitty.nix
     ];

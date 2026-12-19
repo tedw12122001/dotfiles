@@ -1,11 +1,11 @@
-{pkgs, ...}: 
+{...}: 
 
 {
-imports = [
-    ./snippets.nix
-    ./plugins.nix
-    ./cmp.nix
-];
+    imports = [
+	./snippets.nix
+	./plugins.nix
+	./cmp.nix
+    ];
     programs.nixvim = {
 	enable = true;
 	keymaps = [
@@ -15,12 +15,6 @@ imports = [
 		action = "<cmd>Telescope find_files<CR>";
 	    }
 	];
-	#colorschemes = {
-	#    gruvbox = {
-	#	enable = true;
-	#	package = pkgs.vimPlugins.gruvbox-nvim;
-	#    };
-	#};
 	opts = {
 	    number = true;
 	    relativenumber = true;
@@ -36,7 +30,7 @@ imports = [
 	    \ 'input': '{};<Left><Left>',
 	    \ 'filetype': 'nix'
 	    \ })
-	'';
+	    '';
 
 	autoCmd = [
 	    {
@@ -48,6 +42,10 @@ imports = [
 		event = "FileType";
 		pattern = [ "tex" "typst" ];
 		command = "setlocal scrolloff=999";
+	    }
+	    {
+		event = "BufEnter";
+		command = "set signcolumn=yes";	
 	    }
 	];
     };
