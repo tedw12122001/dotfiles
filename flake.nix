@@ -1,9 +1,10 @@
 {
+
     description = "A flake";
 
     inputs = {
 	nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-	
+
 	nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
 	home-manager = {
@@ -22,54 +23,75 @@
 	};
 
 	nixvim.url = "github:nix-community/nixvim";
-
-	vieb-nix = {
-	    url = "github:tejing1/vieb-nix";
-	    inputs.nixpkgs.follows = "nixpkgs";
-	}; 
     };
 
     outputs = {
-	self,
 	nixpkgs,
 	nix-flatpak,
 	home-manager,
 	stylix,
 	whitenoise,
 	nixvim,
-	vieb-nix,
 	...
-    } @ inputs:
+	} @ inputs:
 
-    let
-	system = "x86_64-linux";
-        lib = nixpkgs.lib;
-	
-    in {
-	nixosConfigurations.nixos = lib.nixosSystem {
-	    inherit system;
-	    specialArgs = { inherit inputs; }; 
-	    modules = [
-		./configuration.nix
-		nix-flatpak.nixosModules.nix-flatpak
-		home-manager.nixosModules.home-manager
-		{
-		    home-manager = {
-			useGlobalPkgs = true;
-			useUserPackages = true;
-			users.ted = {
-			    imports = [
-				./home.nix
-				nixvim.homeModules.nixvim
-				stylix.homeModules.stylix
+	let
+	    system = "x86_64-linux";
+	    lib = nixpkgs.lib;
+
+	in {
+	    nixosConfigurations = {
+		nixos = lib.nixosSystem {
+		    inherit system;
+		    specialArgs = { inherit inputs; }; 
+		    modules = [
+			./configuration.nix
+			nix-flatpak.nixosModules.nix-flatpak
+			home-manager.nixosModules.home-manager
+			{
+			    home-manager = {
+				useGlobalPkgs = true;
+				useUserPackages = true;
+				users.ted = {
+				    imports = [
+					./home.nix
+					nixvim.homeModules.nixvim
+					stylix.homeModules.stylix
+				    ];
+				};
+			    };
+			    nixpkgs.overlays = [
+				whitenoise.overlays.default
 			    ];
-			};
-		    };
-		    nixpkgs.overlays = [
-			whitenoise.overlays.default
+			}
 		    ];
-		}
-	    ];
+		};
+
+		laptop1 = lib.nixosSystem {
+		    inherit system;
+		    specialArgs = { inherit inputs; }; 
+		    modules = [
+			./hosts/laptop1/configuration.nix
+			nix-flatpak.nixosModules.nix-flatpak
+			home-manager.nixosModules.home-manager
+			{
+			    home-manager = {
+				useGlobalPkgs = true;
+				useUserPackages = true;
+				users.ted = {
+				    imports = [
+					./home.nix
+					nixvim.homeModules.nixvim
+					stylix.homeModules.stylix
+				    ];
+				};
+			    };
+			    nixpkgs.overlays = [
+				whitenoise.overlays.default
+			    ];
+			}
+		    ];
+		};
+	    };
 	};
-    };
 }

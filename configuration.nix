@@ -5,7 +5,6 @@
     [
 	./hardware-configuration.nix
 	./system
-	    #./modules/stylix/stylix.nix
     ];
 
 # Flakes.

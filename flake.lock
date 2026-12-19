@@ -299,7 +299,6 @@
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
         "stylix": "stylix",
-        "vieb-nix": "vieb-nix",
         "whitenoise": "whitenoise"
       }
     },
@@ -445,26 +444,6 @@
       "original": {
         "owner": "tinted-theming",
         "repo": "base16-zed",
-        "type": "github"
-      }
-    },
-    "vieb-nix": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796799635,
-        "narHash": "sha256-LPg03rXfGJZjCNdDNug71AGof9Uh8+J+2GcNz4D52mQ=",
-        "owner": "tejing1",
-        "repo": "vieb-nix",
-        "rev": "74df78509434f3894064b50d5d8895f97901cc64",
-        "type": "github"
-      },
-      "original": {
-        "owner": "tejing1",
-        "repo": "vieb-nix",
         "type": "github"
       }
     },
