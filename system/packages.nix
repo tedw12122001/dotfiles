@@ -12,6 +12,8 @@
 	fzf
 	git
 	github-cli
+	gnome-boxes
+	qemu_kvm
 	gotop
 	gparted
 	guitarix
@@ -46,9 +48,6 @@
 	zapfast
 	zathura   # pdf viewer
 	zotero
-	
-	# From flake
-        (inputs.vieb-nix.packagesFunc pkgs).vieb
     ];
 
   programs.nix-ld.enable = true;

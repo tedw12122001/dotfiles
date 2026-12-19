@@ -66,32 +66,6 @@
 			}
 		    ];
 		};
-
-		laptop1 = lib.nixosSystem {
-		    inherit system;
-		    specialArgs = { inherit inputs; }; 
-		    modules = [
-			./hosts/laptop1/configuration.nix
-			nix-flatpak.nixosModules.nix-flatpak
-			home-manager.nixosModules.home-manager
-			{
-			    home-manager = {
-				useGlobalPkgs = true;
-				useUserPackages = true;
-				users.ted = {
-				    imports = [
-					./home.nix
-					nixvim.homeModules.nixvim
-					stylix.homeModules.stylix
-				    ];
-				};
-			    };
-			    nixpkgs.overlays = [
-				whitenoise.overlays.default
-			    ];
-			}
-		    ];
-		};
 	    };
 	};
 }
