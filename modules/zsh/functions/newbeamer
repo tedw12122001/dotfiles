@@ -2,6 +2,6 @@ newbeamer() {
     mkdir "$1" && 
     cd "$1" && 
     mkdir Images && 
-    cp ~/Documents/TeX/Defaults/Beamer.tex Slides.tex && 
+    cp ~/Documents/Typesetting/TeX/Beamer.tex Slides.tex && 
     nvim Slides.tex
 }

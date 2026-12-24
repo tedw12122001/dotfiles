@@ -1,5 +1,5 @@
 newdoc() {
     mkdir "$1" && 
-    cp ~/Documents/TeX/Defaults/Doc.tex ./"$1"/"$1".tex && 
+    cp ~/Documents/Typesetting/TeX/Doc.tex ./"$1"/"$1".tex && 
     nvim ./"$1"/"$1".tex
 }

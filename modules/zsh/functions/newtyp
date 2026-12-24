@@ -1,0 +1,7 @@
+newtyp() {
+    mkdir "$1" && 
+    cd "$1" && 
+    mkdir Images && 
+    cp ~/Documents/Typesetting/Typst/doc.typ ./"$1".typ && 
+    nvim ./"$1".typ
+}

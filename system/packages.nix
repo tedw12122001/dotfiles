@@ -1,6 +1,7 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 
 {
+
     environment.systemPackages = with pkgs; [
 	audacious   # MP3 Player
 	bat
@@ -50,7 +51,7 @@
 	zotero
     ];
 
-  programs.nix-ld.enable = true;
+    programs.nix-ld.enable = true;
 
     programs.hyprland = {
 	enable          = true;
